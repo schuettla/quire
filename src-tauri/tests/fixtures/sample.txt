@@ -1,0 +1,5 @@
+A short plain-text reading.
+
+This paragraph is long enough to become an annotation target in the reader.
+
+A final paragraph closes the file.

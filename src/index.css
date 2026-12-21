@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-serif-alt: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #FAF9F6;
+  --color-rail: #F3F0EA;
+  --color-surface: #FFFFFF;
+  --color-desk: #EAE5DC;
+  --color-line: #E3DFD5;
+  --color-line-strong: #D2CCC0;
+  --color-ink: #1C1B18;
+  --color-ink-2: #57534A;
+  --color-ink-3: #878175;
+  --color-accent: #23423A;
+  --color-accent-hover: #1B342D;
+  --color-accent-soft: #E6ECE9;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Subtle archival scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(92, 88, 79, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 88, 79, 0.38);
+}
+
+/* Reader surface themes */
+.reader-surface-paper {
+  --r-bg: #FCFBF8;
+  --r-desk: #EAE5DC;
+  --r-sheet: #FFFFFF;
+  --r-ink: #1E1D1A;
+  --r-ink-muted: #666157;
+  --r-accent: #23423A;
+  --r-rule: #E4E0D6;
+  --r-quote-bg: #F5F2EB;
+  --r-hl-ochre: rgba(242, 211, 107, 0.52);
+  --r-hl-sage: rgba(169, 214, 179, 0.52);
+  --r-hl-sky: rgba(168, 203, 236, 0.54);
+  --r-hl-rose: rgba(238, 179, 165, 0.54);
+}
+
+.reader-surface-sepia {
+  --r-bg: #F4ECD8;
+  --r-desk: #E2D7BE;
+  --r-sheet: #F9F3E3;
+  --r-ink: #2E251A;
+  --r-ink-muted: #6F614E;
+  --r-accent: #23423A;
+  --r-rule: #DDD1B7;
+  --r-quote-bg: #ECE2C9;
+  --r-hl-ochre: rgba(227, 184, 66, 0.45);
+  --r-hl-sage: rgba(136, 186, 144, 0.44);
+  --r-hl-sky: rgba(133, 174, 212, 0.45);
+  --r-hl-rose: rgba(219, 143, 126, 0.45);
+}
+
+.reader-surface-night {
+  --r-bg: #171715;
+  --r-desk: #111110;
+  --r-sheet: #1E1E1B;
+  --r-ink: #E6E3DC;
+  --r-ink-muted: #9A958A;
+  --r-accent: #78B5A0;
+  --r-rule: #2E2D29;
+  --r-quote-bg: #242420;
+  --r-hl-ochre: rgba(214, 168, 52, 0.34);
+  --r-hl-sage: rgba(95, 166, 118, 0.32);
+  --r-hl-sky: rgba(92, 148, 204, 0.34);
+  --r-hl-rose: rgba(204, 108, 90, 0.34);
+}
+
+.reader-surface-night ::selection {
+  background: rgba(230, 227, 220, 0.22);
+  color: #FFFFFF;
+}
+
+/* Inline highlight styling */
+.quire-hl {
+  border-radius: 2px;
+  padding: 1px 0;
+  cursor: pointer;
+  transition: filter 140ms ease, box-shadow 180ms ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.quire-hl:hover {
+  filter: brightness(0.95);
+}
+.quire-hl-ochre { background-color: var(--r-hl-ochre, rgba(242, 211, 107, 0.52)); }
+.quire-hl-sage  { background-color: var(--r-hl-sage, rgba(169, 214, 179, 0.52)); }
+.quire-hl-sky   { background-color: var(--r-hl-sky, rgba(168, 203, 236, 0.54)); }
+.quire-hl-rose  { background-color: var(--r-hl-rose, rgba(238, 179, 165, 0.54)); }
+
+.quire-hl-noted-ochre { border-bottom: 1.5px solid #B88714; }
+.quire-hl-noted-sage  { border-bottom: 1.5px solid #35734E; }
+.quire-hl-noted-sky   { border-bottom: 1.5px solid #2F6094; }
+.quire-hl-noted-rose  { border-bottom: 1.5px solid #AD4B35; }
+
+.quire-hl-active {
+  box-shadow: 0 0 0 2px rgba(35, 66, 58, 0.45);
+}
+.reader-surface-night .quire-hl-active {
+  box-shadow: 0 0 0 2px rgba(230, 227, 220, 0.55);
+}
+
+@keyframes quirePulse {
+  0% { box-shadow: 0 0 0 0 rgba(35, 66, 58, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(35, 66, 58, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(35, 66, 58, 0); }
+}
+.quire-pulse {
+  animation: quirePulse 1.3s ease-out;
+}
+
+/* Search match highlight */
+.quire-search-hit {
+  background-color: rgba(245, 158, 11, 0.32);
+  border-radius: 2px;
+  color: inherit;
+}
+.quire-search-hit-active {
+  background-color: rgba(217, 119, 6, 0.65);
+  color: #14120F;
+  box-shadow: 0 0 0 1.5px rgba(180, 83, 9, 0.8);
+  border-radius: 2px;
+}
+
+/* Editorial book cover subtle cloth/spine texture */
+.cover-spine {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(255, 255, 255, 0.12) 2.5%,
+    rgba(0, 0, 0, 0.08) 5%,
+    rgba(0, 0, 0, 0) 9%
+  );
+}
+
+.cover-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Subtle paper sheet shadow */
+.sheet-shadow {
+  box-shadow:
+    0 1px 2px rgba(28, 27, 24, 0.06),
+    0 6px 24px -6px rgba(28, 27, 24, 0.1),
+    0 0 0 1px rgba(28, 27, 24, 0.06);
+}
+
+.reader-surface-night .sheet-shadow {
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Drop cap for EPUB chapter openings */
+.epub-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.35em;
+  line-height: 0.82;
+  padding-right: 0.1em;
+  padding-top: 0.06em;
+  font-weight: 500;
+}
+
+/* Soft popover enter */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-pop {
+  animation: popIn 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.quire-no-scrollbar {
+  scrollbar-width: none;
+}
+.quire-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Custom window chrome (desktop shell) ---------- */
+
+/*
+ * The view headers double as the window title bar: they carry
+ * data-tauri-drag-region="deep" and leave room on the right for the caption
+ * buttons rendered by <WindowControls />.
+ */
+.quire-desktop [data-view-header] {
+  padding-right: 150px;
+}
+
+.quire-titlebar-controls {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 48px;
+  display: flex;
+  align-items: stretch;
+  z-index: 200;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.quire-titlebar-btn {
+  width: 46px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #3d3a34;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.quire-titlebar-btn:hover {
+  background: rgba(28, 27, 24, 0.075);
+  color: #1c1b18;
+}
+
+.quire-titlebar-btn:active {
+  background: rgba(28, 27, 24, 0.13);
+}
+
+.quire-titlebar-btn.quire-titlebar-close:hover {
+  background: #c42b1c;
+  color: #ffffff;
+}
+
+.quire-titlebar-btn.quire-titlebar-close:active {
+  background: #b3271a;
+  color: #ffffff;
+}
+
+/* ---------- Reader loading feedback ---------- */
+
+@keyframes quireFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fades in only when an operation takes longer than a blink, so quick
+   transitions never flash a loading indicator. */
+.quire-delayed-show {
+  animation: quireFadeIn 180ms ease 90ms both;
+}
+
+@keyframes quireIndeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+.quire-indeterminate {
+  animation: quireIndeterminate 1.15s ease-in-out infinite;
+}
+
+@keyframes quirePageIn {
+  from {
+    opacity: 0.4;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quire-page-enter {
+  animation: quirePageIn 200ms ease-out;
+}
+
+@keyframes quireSkeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.quire-page-skeleton {
+  background-color: #efeae1;
+  background-image: linear-gradient(100deg, #efeae1 30%, #f9f7f2 50%, #efeae1 70%);
+  background-size: 220% 100%;
+  animation: quireSkeleton 1.6s linear infinite;
+}
+
+.quire-stage-loading {
+  background: color-mix(in srgb, var(--r-bg, #fcfbf8) 62%, transparent);
+  backdrop-filter: blur(1.5px);
+}

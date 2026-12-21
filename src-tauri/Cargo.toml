@@ -1,0 +1,38 @@
+[package]
+name = "quire"
+version = "0.1.0"
+description = "Quire — a reading and knowledge workspace"
+authors = ["Erich Holzbauer"]
+license = "MIT"
+repository = "https://github.com/schuettla/quire"
+edition = "2021"
+
+[lib]
+name = "quire_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+flate2 = "1"
+roxmltree = "0.21"
+scraper = "0.29"
+calamine = { version = "0.40", features = ["chrono"] }
+csv = "1.4"
+pdfium-render = { version = "0.9", default-features = false, features = ["pdfium_latest", "thread_safe", "image_025"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+notify = "6"
+arboard = "3"
+percent-encoding = "2"
+base64 = "0.23"
