@@ -24,29 +24,24 @@ jobs:
             platform: windows-latest
             pdfium_platform: win
             pdfium_arch: x64
-            rust_targets: ''
-            args: ''
           - name: Linux x64
             artifact: linux-x64
             platform: ubuntu-22.04
             pdfium_platform: linux
             pdfium_arch: x64
-            rust_targets: ''
-            args: ''
+          # Use explicit macOS 15 labels (arm64 and Intel) instead of
+          # macos-latest, which points at macOS 26 where hosted-runner
+          # capacity has been scarce since late 2026.
           - name: macOS Apple Silicon
             artifact: macos-arm64
-            platform: macos-latest
+            platform: macos-15
             pdfium_platform: mac
             pdfium_arch: arm64
-            rust_targets: aarch64-apple-darwin
-            args: --target aarch64-apple-darwin
           - name: macOS Intel
             artifact: macos-x64
-            platform: macos-latest
+            platform: macos-15-intel
             pdfium_platform: mac
             pdfium_arch: x64
-            rust_targets: x86_64-apple-darwin
-            args: --target x86_64-apple-darwin
 
     runs-on: ${{ matrix.platform }}
 
@@ -62,8 +57,6 @@ jobs:
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.rust_targets }}
 
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
@@ -91,8 +84,6 @@ jobs:
       - name: Build app
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         uses: tauri-apps/tauri-action@v1
-        with:
-          args: ${{ matrix.args }}
 
       - name: Build app and publish draft release
         if: ${{ startsWith(github.ref, 'refs/tags/v') }}
@@ -100,7 +91,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          args: ${{ matrix.args }}
           tagName: ${{ github.ref_name }}
           releaseName: Quire ${{ github.ref_name }}
           releaseBody: See the assets below to download and install this version.
