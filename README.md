@@ -7,6 +7,24 @@
 
 Everything runs and stays on your machine — no account, no cloud, no telemetry.
 
+## Download
+
+### [⬇ Download the latest release](https://github.com/schuettla/quire/releases/latest)
+
+These links always point to the newest published version:
+
+| Platform | Direct downloads |
+| --- | --- |
+| **Windows x64** | [Installer (.exe)](https://github.com/schuettla/quire/releases/latest/download/Quire_windows_x64_setup.exe) · [MSI package](https://github.com/schuettla/quire/releases/latest/download/Quire_windows_x64.msi) |
+| **macOS — Apple Silicon** | [Disk image (.dmg)](https://github.com/schuettla/quire/releases/latest/download/Quire_darwin_aarch64.dmg) |
+| **macOS — Intel** | [Disk image (.dmg)](https://github.com/schuettla/quire/releases/latest/download/Quire_darwin_x64.dmg) |
+| **Linux x64** | [AppImage](https://github.com/schuettla/quire/releases/latest/download/Quire_linux_amd64.AppImage) · [.deb](https://github.com/schuettla/quire/releases/latest/download/Quire_linux_amd64.deb) · [.rpm](https://github.com/schuettla/quire/releases/latest/download/Quire_linux_x86_64.rpm) |
+
+Browse [all releases](https://github.com/schuettla/quire/releases) or check the [changelog / release notes](https://github.com/schuettla/quire/releases/latest) for what's new.
+
+> [!NOTE]
+> The builds are not code-signed yet. On macOS, right-click the app and choose **Open** the first time (or allow it under *System Settings → Privacy & Security*). On Windows, if SmartScreen appears, choose **More info → Run anyway**. On Linux, make the AppImage executable with `chmod +x Quire_linux_amd64.AppImage`.
+
 ## Features
 
 - **One library for every document** — organise EPUB, PDF, Word, PowerPoint, Excel, CSV, Markdown, and plain-text files in a single grid or list, with covers, reading status, collections, and folder watching.
@@ -124,7 +142,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-Pushing a `v*` tag builds all platforms and attaches the bundles to a **draft** GitHub release, which you can review and publish manually. Remember to keep the version in `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json` in sync.
+Pushing a `v*` tag builds all platforms and attaches the bundles to a **draft** GitHub release, which you can review and publish manually. Release assets use version-independent names (for example `Quire_windows_x64_setup.exe`, `Quire_darwin_aarch64.dmg`, `Quire_linux_amd64.AppImage`), so the download links at the top of this README always resolve to the latest published release through GitHub's `releases/latest/download/...` URLs. Remember to keep the version in `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json` in sync.
 
 ## Project structure
 

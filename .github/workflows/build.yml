@@ -93,9 +93,24 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: Quire ${{ github.ref_name }}
-          releaseBody: See the assets below to download and install this version.
+          releaseBody: |
+            **Quire ${{ github.ref_name }} — desktop builds for Windows, macOS and Linux.**
+
+            | Platform | Recommended download |
+            | --- | --- |
+            | Windows x64 | `Quire_windows_x64_setup.exe` (installer) or `Quire_windows_x64.msi` |
+            | macOS Apple Silicon | `Quire_darwin_aarch64.dmg` |
+            | macOS Intel | `Quire_darwin_x64.dmg` |
+            | Linux x64 | `Quire_linux_amd64.AppImage` · `Quire_linux_amd64.deb` · `Quire_linux_x86_64.rpm` |
+
+            These builds are not code-signed yet: on macOS, right-click the app and choose **Open** the first time; on Windows SmartScreen, choose **More info → Run anyway**. On Linux, make the AppImage executable with `chmod +x`.
+
+            See the [README](https://github.com/schuettla/quire#download) for details.
           releaseDraft: true
           prerelease: false
+          # Version-independent asset names so the README can link to
+          # /releases/latest/download/<name> and stay valid across releases.
+          releaseAssetNamePattern: 'Quire_[platform]_[arch][_setup][ext]'
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7
